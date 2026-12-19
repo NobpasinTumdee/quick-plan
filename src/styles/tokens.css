@@ -1,0 +1,88 @@
+@font-face {
+  font-family: 'Sarabun';
+  src: url('/fonts/Sarabun-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sarabun';
+  src: url('/fonts/Sarabun-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-ui: 'Sarabun', 'Noto Sans Thai', 'Leelawadee UI', Tahoma, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --topbar-h: 44px;
+  --statusbar-h: 26px;
+  --panel-w: 260px;
+  --inspector-w: 280px;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+:root[data-theme='light'] {
+  --bg: #f3f4f6;
+  --panel: #ffffff;
+  --panel-2: #f6f7f9;
+  --border: #d9dce1;
+  --text: #16181d;
+  --text-muted: #5b6170;
+  --accent: #1d5fd6;
+  --accent-contrast: #ffffff;
+  --danger: #c62828;
+  --warning: #a35a00;
+  --success: #1e7b34;
+  --selection: #1d72f2;
+  --snap: #e0247a;
+  --guide: #ff3d7f;
+  --canvas-bg: #eef0f3;
+  --paper: #ffffff;
+  --ink: #111111;
+  --ink-muted: #6b7280;
+  --grid-minor: #e9ebef;
+  --grid-major: #d2d6dd;
+  --hatch: #7a7f8a;
+  --overlay: rgba(15, 23, 42, 0.45);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #15171b;
+  --panel: #1e2126;
+  --panel-2: #262a30;
+  --border: #363b44;
+  --text: #e8eaee;
+  --text-muted: #a3a9b5;
+  --accent: #5b9bff;
+  --accent-contrast: #0b1220;
+  --danger: #ff6b6b;
+  --warning: #f5b649;
+  --success: #5fd07a;
+  --selection: #4c9aff;
+  --snap: #ff5fa8;
+  --guide: #ff74a3;
+  --canvas-bg: #121417;
+  --paper: #1a1d22;
+  --ink: #e6e8ec;
+  --ink-muted: #8b93a1;
+  --grid-minor: #1f2329;
+  --grid-major: #2c313a;
+  --hatch: #8d94a1;
+  --overlay: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* "White paper in dark mode" option */
+:root[data-theme='dark'][data-paper='white'] {
+  --paper: #ffffff;
+  --ink: #111111;
+  --ink-muted: #6b7280;
+  --canvas-bg: #2a2e35;
+  --grid-minor: #eceef1;
+  --grid-major: #d5d9df;
+  --hatch: #7a7f8a;
+}
