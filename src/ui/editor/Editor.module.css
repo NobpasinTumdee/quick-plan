@@ -337,3 +337,37 @@
     display: none;
   }
 }
+.layers {
+  border-top: 1px solid var(--border);
+  padding-top: 4px;
+}
+.layerRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 6px;
+  font-size: 12.5px;
+}
+.layerBtn {
+  border: 0;
+  background: transparent;
+  width: 24px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.layerBtn:hover {
+  background: var(--panel-2);
+}
+.layerSwatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin: 0 4px;
+}
+.layerName {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

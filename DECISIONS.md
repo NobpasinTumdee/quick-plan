@@ -24,3 +24,12 @@ Each entry: **topic** — options considered — decision and rationale.
 15. **Equivalent scale** — calibration is stored in CSS px per physical mm (CSS px already include devicePixelRatio), so ≈1:N = pxPerMm / zoom and zoom % = zoom × viewScale / pxPerMm.
 16. **Persistence before Phase 5** — projects live in an in-memory repository until IndexedDB arrives in Phase 5.
 17. **Room tool** also creates a `Room` record (seeded at the rectangle centre) so the room exists immediately; one record per detected region.
+
+## Phase 2
+
+18. **Temporary dimension input** — typing a number while hovering a wall locks the ghost and sets the distance from the opening edge to the face corner on the hovered side; Tab switches between the start and end gap; clicking a dimension label also locks it. Distances are measured on the face the cursor is on (so the inside clear distance is used when hovering from inside the room).
+19. **Opening side** — `opensTo` defaults to the face the cursor was on when placing; moving an opening to another wall re-derives it.
+20. **Cut-plane rule for openings** — an opening is drawn as a gap in the wall only when the cut plane passes through it (`sill < cut < head`); otherwise (high windows) the wall stays solid and the opening is drawn dashed.
+21. **Overlap rule** — openings on the same wall overlap only if both their horizontal and vertical ranges intersect (a high window above a door is allowed).
+22. **Floor-finish code** — `F01…` by the material's order among floor materials, unless the material has an explicit `code`.
+23. **Room tags** use a paper-coloured halo behind the text so they stay legible over hatches and patterns.

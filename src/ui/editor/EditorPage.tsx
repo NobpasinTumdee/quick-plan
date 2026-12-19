@@ -15,6 +15,7 @@ import { useEditorKeys, zoomToFit } from './keyboard';
 import { Toasts } from './Toasts';
 import { switchTool } from '../../tools/ToolManager';
 import styles from './Editor.module.css';
+import '../../app/registerAll';
 
 const views = new Map<ViewTab, ComponentType>();
 export function registerView(tab: ViewTab, c: ComponentType): void {
