@@ -23,6 +23,7 @@ export function EditorPage({ projectId }: { projectId: string }) {
   const t = useT();
   const doc = useDoc((s) => s.doc);
   const tab = useUi((s) => s.viewTab);
+  const leftTab = useUi((s) => s.leftTab);
   const [state, setState] = useState<'loading' | 'ok' | 'missing'>('loading');
   useEditorKeys();
 
@@ -60,7 +61,7 @@ export function EditorPage({ projectId }: { projectId: string }) {
   return (
     <div className={styles.editor}>
       <TopBar />
-      <div className={styles.body}>
+      <div className={styles.body} data-wide-left={leftTab === 'tables' || undefined}>
         <LeftPanel />
         <main className={styles.canvasArea}>
           {View ? <View /> : null}

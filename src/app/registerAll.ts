@@ -13,3 +13,6 @@ import '../ui/editor/AnnotationInspector';
 import '../ui/editor/FilePanel';
 import '../tools/views/viewSupport';
 import '../views/ViewsPage';
+import '../tools/mep/support';
+import '../ui/editor/ChecksPanel';
+import '../ui/editor/TablesPanel';

@@ -53,6 +53,8 @@ export interface ToolOptions {
   catalogId: string | null;
   dimMode: 'aligned' | 'horizontal' | 'vertical' | 'chain' | 'angular' | 'radius' | 'level' | 'grid';
   mepKind: string;
+  /** MEP tool in wiring mode (click switch → light) */
+  mepWiring: boolean;
   columnShape: 'rect' | 'round';
   stairKind: 'straight' | 'L' | 'U';
 }
@@ -135,6 +137,7 @@ export const useUi = create<UiState>((set, get) => ({
     catalogId: null,
     dimMode: 'aligned',
     mepKind: 'outlet',
+    mepWiring: false,
     columnShape: 'rect',
     stairKind: 'straight',
   },

@@ -323,9 +323,16 @@
   border-color: var(--success);
 }
 
+/* schedules need room: the Tables tab widens the left panel */
+.body[data-wide-left] {
+  grid-template-columns: max(var(--panel-w), 34vw) 1fr var(--inspector-w);
+}
 @media (max-width: 1100px) {
   .body {
     grid-template-columns: 220px 1fr 240px;
+  }
+  .body[data-wide-left] {
+    grid-template-columns: 40vw 1fr 240px;
   }
 }
 @media (max-width: 760px) {

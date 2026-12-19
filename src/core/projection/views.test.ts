@@ -29,8 +29,9 @@ function bathScene(partition: 'glass' | 'wall' | 'cabinet', opacity?: number): {
 
 function elevationFraction(p: Project, id: string): number {
   const scene = buildScene(p);
-  const b = basisLooking({ x: 1000, y: -3000, z: 0 }, { x: 0, y: 1, z: 0 });
-  const pv = projectScene(scene, { basis: b, style: defaultViewStyle(), scale: 50, cut: false });
+  // cut just inside the room so its own near wall does not hide the subject
+  const b = basisLooking({ x: 1000, y: 500, z: 0 }, { x: 0, y: 1, z: 0 });
+  const pv = projectScene(scene, { basis: b, style: defaultViewStyle(), scale: 50, cut: true });
   return visibleFraction(pv, id);
 }
 
@@ -50,7 +51,7 @@ describe('projection engine — occlusion', () => {
     expect(elevationFraction(half.p, half.wcId)).toBeGreaterThan(0.95);
     // the fill of the half-transparent cabinet is drawn with that opacity
     const scene = buildScene(half.p);
-    const pv = projectScene(scene, { basis: basisLooking({ x: 1000, y: -3000, z: 0 }, { x: 0, y: 1, z: 0 }), style: defaultViewStyle(), scale: 50 });
+    const pv = projectScene(scene, { basis: basisLooking({ x: 1000, y: 500, z: 0 }, { x: 0, y: 1, z: 0 }), style: defaultViewStyle(), scale: 50, cut: true });
     const cabId = half.p.levels[0].items.find((i) => i.catalogId === 'shoe-cabinet')!.id;
     const fills = pv.prims.filter((q) => q.t === 'polygon' && q.id === cabId && q.fill);
     expect(fills.length).toBeGreaterThan(0);

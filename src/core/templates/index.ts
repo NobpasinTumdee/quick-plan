@@ -44,7 +44,7 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       room(L, wic, int, n.wic, 'walk-in-closet');
       thickenOuterWalls(L, p, 'brick-full');
       // openings
-      opening(L, 'door', 'single-swing', { x: 1000, y: -100 }, { x: 1000, y: 500 }, { width: 800, hinge: 'start' });
+      opening(L, 'door', 'single-swing', { x: 1000, y: -100 }, { x: 1000, y: 500 }, { width: 800, hinge: 'end' });
       opening(L, 'door', 'sliding', { x: 4050, y: 2650 }, { x: 4500, y: 2650 }, { width: 700 });
       opening(L, 'opening', 'void', { x: 4050, y: 1000 }, { x: 4500, y: 1000 }, { width: 900, height: 2100 });
       opening(L, 'window', 'sliding-3', { x: -100, y: 2250 }, { x: 500, y: 2250 }, { width: 1800, height: 1200, sill: 900 });
@@ -69,22 +69,22 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       against(L, 'tissue-holder', bath, 'bottom', bath.x1 - 450, { z: 700 });
       against(L, 'towel-rail', bath, 'left', bath.y0 + 1500, { z: 1200 });
       // walk-in closet
-      against(L, 'walkin-shelving', wic, 'right', 1000, { w: 1800, d: 450 });
+      against(L, 'walkin-shelving', wic, 'right', 800, { w: 1300, d: 450 });
       against(L, 'walkin-shelving', wic, 'top', wic.x0 + 650, { w: 1300, d: 450 });
       against(L, 'floor-mirror', wic, 'bottom', wic.x0 + 500);
       // MEP: bedside outlets, switches, lights, AC
       const bedEdge = bw / 2 + 275;
       for (const sx of [2000 - bedEdge, 2000 + bedEdge]) L.mep.push(createMep('outlet', { x: sx, y: bed.y1 }, 650, 180, { gang: 2 }));
       L.mep.push(createMep('switch-2way', { x: 2000 - bedEdge - 250, y: bed.y1 }, 1000, 180));
-      L.mep.push(createMep('switch-2', { x: 1550, y: bed.y0 }, 1200, 0));
+      L.mep.push(createMep('switch-2', { x: 450, y: bed.y0 }, 1200, 0));
       L.mep.push(createMep('outlet', { x: bed.x0, y: 950 }, 1100, 270));
-      L.mep.push(createMep('outlet', { x: 4000 - 1200, y: bed.y0 }, 300, 0));
+      L.mep.push(createMep('outlet', { x: bed.x1, y: 3600 }, 300, 90));
       L.mep.push(createMep('outlet-ac', { x: bed.x1, y: 4000 }, 2200, 90));
       L.mep.push(createMep('light-ceiling', { x: 2000, y: 2250 }));
       L.mep.push(createMep('downlight', { x: bath.x0 + 600, y: bath.y0 + 1200 }));
       L.mep.push(createMep('exhaust-fan', { x: bath.x1 - 500, y: bath.y0 + 800 }));
       L.mep.push(createMep('switch-1', { x: bath.x0, y: bath.y0 + 300 }, 1200, 270));
-      L.mep.push(createMep('outlet-wp', { x: bath.x0 + 500, y: bath.y1 }, 1250, 180));
+      L.mep.push(createMep('outlet-wp', { x: bath.x0, y: bath.y1 - 900 }, 1250, 270));
       L.mep.push(createMep('light-ceiling', { x: wic.x0 + 900, y: wic.y0 + 1000 }));
       L.mep.push(createMep('floor-drain', { x: bath.x1 - 600, y: bath.y1 - 450 }));
       // views: interior elevations A–D, a section through bedroom + bathroom, wardrobe 3-view, RCP
@@ -144,6 +144,7 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       against(L, 'wc', bath, 'right', 600);
       against(L, 'basin-wall', bath, 'bottom', 4200, { z: 650 });
       against(L, 'shower-zone', bath, 'top', bath.x1 - 450, { w: 900, d: 900 });
+      L.mep.push(createMep('exhaust-fan', { x: bath.x0 + 600, y: bath.y0 + 900 }));
       break;
     }
     case 'house': {
@@ -152,8 +153,8 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       const din = rect(3100, 5100, 1400, 3000);
       const b1 = rect(4600, 4100, 3500, 4000);
       const b2 = rect(4600, 0, 3500, 3000);
-      const ba1 = rect(4600, 3100, 1800, 900);
-      const ba2 = rect(6500, 3100, 1600, 900);
+      const ba1 = rect(4600, 3100, 1700, 900);
+      const ba2 = rect(6400, 3100, 1700, 900);
       room(L, liv, int, n.living, 'living');
       room(L, kit, int, n.kitchen, 'kitchen');
       room(L, din, int, n.dining, 'dining');
@@ -162,7 +163,6 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       room(L, ba1, int, n.bath, 'bathroom');
       room(L, ba2, int, n.bath2, 'bathroom');
       thickenOuterWalls(L, p, 'aac-200');
-      void ba1;
       opening(L, 'door', 'double-swing', { x: 2250, y: -110 }, { x: 2250, y: 500 }, { width: 1600 });
       opening(L, 'opening', 'void', { x: 1500, y: 5050 }, { x: 1500, y: 5500 }, { width: 1200, height: 2100 });
       opening(L, 'door', 'single-swing', { x: 4550, y: 6000 }, { x: 5000, y: 6000 }, { width: 800 });
@@ -173,6 +173,8 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       opening(L, 'window', 'sliding-2', { x: 6350, y: 8210 }, { x: 6350, y: 7600 }, { width: 1500, height: 1200, sill: 900 });
       opening(L, 'window', 'sliding-2', { x: 6350, y: -110 }, { x: 6350, y: 500 }, { width: 1500, height: 1200, sill: 900 });
       opening(L, 'window', 'sliding-2', { x: 1500, y: 8210 }, { x: 1500, y: 7600 }, { width: 1200, height: 1100, sill: 1000 });
+      opening(L, 'window', 'sliding-2', { x: 3800, y: 8210 }, { x: 3800, y: 7600 }, { width: 1000, height: 1200, sill: 900 });
+      for (const ba of [ba1, ba2]) L.mep.push(createMep('exhaust-fan', { x: (ba.x0 + ba.x1) / 2, y: (ba.y0 + ba.y1) / 2 }));
       against(L, 'sofa-3', liv, 'left', 2500);
       at(L, 'coffee-table', 1600, 2500, 90);
       against(L, 'tv-cabinet', liv, 'right', 2500, { w: 1800 });

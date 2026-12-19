@@ -56,6 +56,9 @@ export function addRectRoom(
   ].map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) }));
   for (let i = 0; i < 4; i++) addWall(lvl, c[i], c[(i + 1) % 4], props, { splitCross });
   mergeCoincidentNodes(lvl);
+  // geometry caches are keyed by array identity: hand out fresh arrays after in-place edits
+  lvl.walls = [...lvl.walls];
+  lvl.nodes = [...lvl.nodes];
   const seed = { x: Math.round((x0 + x1) / 2), y: Math.round((y0 + y1) / 2) };
   const region = detectRooms(lvl).find((r) => pointInRings(seed, r.rings));
   const existing = region ? lvl.rooms.find((r) => r.boundary.mode === 'auto' && pointInRings(r.boundary.seed, region.rings)) : undefined;
