@@ -334,8 +334,8 @@ export type AnchorRef =
 export type DimDir = 'aligned' | 'horizontal' | 'vertical';
 
 export type Annotation =
-  | { id: Id; kind: 'dim-linear'; a: AnchorRef; b: AnchorRef; dir: DimDir; offset: Mm; text?: string; viewId?: Id }
-  | { id: Id; kind: 'dim-chain'; anchors: AnchorRef[]; dir: DimDir; offset: Mm; viewId?: Id }
+  | { id: Id; kind: 'dim-linear'; a: AnchorRef; b: AnchorRef; dir: DimDir; offset: Mm; text?: string; viewId?: Id; auto?: boolean }
+  | { id: Id; kind: 'dim-chain'; anchors: AnchorRef[]; dir: DimDir; offset: Mm; viewId?: Id; auto?: boolean }
   | { id: Id; kind: 'dim-angular'; center: AnchorRef; a: AnchorRef; b: AnchorRef; radius: Mm; viewId?: Id }
   | { id: Id; kind: 'dim-radius'; center: Vec2; r: Mm; angle: number; viewId?: Id }
   | { id: Id; kind: 'level-mark'; p: Vec2; value: Mm; viewId?: Id }

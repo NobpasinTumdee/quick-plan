@@ -47,6 +47,31 @@ export function LevelInspector() {
           options={SCALES.map((s) => ({ value: String(s), label: `1:${s}` }))}
           onChange={(v) => edit.doc('scale', (d) => void (d.settings.planScale = Number(v)))}
         />
+        <NumberField label={t('settings.north')} kind="angle" value={doc.settings.northAngle} onChange={(v) => edit.doc('north', (d) => void (d.settings.northAngle = v))} />
+      </Section>
+      <Section title={t('dimstyle.title')} defaultOpen={false}>
+        <SelectField
+          label={t('dimstyle.terminator')}
+          value={doc.settings.dimStyle.terminator}
+          options={[
+            { value: 'tick', label: t('dimstyle.tick') },
+            { value: 'arrow', label: t('dimstyle.arrow') },
+            { value: 'dot', label: t('dimstyle.dot') },
+          ]}
+          onChange={(v) => edit.doc('dim style', (d) => void (d.settings.dimStyle.terminator = v))}
+        />
+        <Row>
+          <NumberField label={t('dimstyle.textHeight')} kind="number" suffix="mm" value={doc.settings.dimStyle.textHeight} min={1} max={10} onChange={(v) => edit.doc('dim style', (d) => void (d.settings.dimStyle.textHeight = v))} />
+          <NumberField label={t('dimstyle.tickSize')} kind="number" suffix="mm" value={doc.settings.dimStyle.tickSize} min={0.5} max={10} onChange={(v) => edit.doc('dim style', (d) => void (d.settings.dimStyle.tickSize = v))} />
+        </Row>
+        <Row>
+          <NumberField label={t('dimstyle.extOffset')} kind="number" suffix="mm" value={doc.settings.dimStyle.extOffset} min={0} max={10} onChange={(v) => edit.doc('dim style', (d) => void (d.settings.dimStyle.extOffset = v))} />
+          <NumberField label={t('dimstyle.extBeyond')} kind="number" suffix="mm" value={doc.settings.dimStyle.extBeyond} min={0} max={10} onChange={(v) => edit.doc('dim style', (d) => void (d.settings.dimStyle.extBeyond = v))} />
+        </Row>
+        <Row>
+          <NumberField label={t('dimstyle.textGap')} kind="number" suffix="mm" value={doc.settings.dimStyle.textGap} min={0} max={10} onChange={(v) => edit.doc('dim style', (d) => void (d.settings.dimStyle.textGap = v))} />
+          <NumberField label={t('dimstyle.rowSpacing')} kind="number" suffix="mm" value={doc.settings.dimStyle.rowSpacing} min={2} max={30} onChange={(v) => edit.doc('dim style', (d) => void (d.settings.dimStyle.rowSpacing = v))} />
+        </Row>
       </Section>
     </>
   );

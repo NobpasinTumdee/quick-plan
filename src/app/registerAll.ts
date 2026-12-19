@@ -8,3 +8,5 @@ import '../tools/furniture/support';
 import '../ui/editor/LibraryPanel';
 import '../ui/editor/ItemInspector';
 import '../ui/editor/editorCommands';
+import '../tools/annotate/support';
+import '../ui/editor/AnnotationInspector';

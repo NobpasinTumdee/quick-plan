@@ -44,3 +44,11 @@ Each entry: **topic** — options considered — decision and rationale.
 29. **Clipboard** — JSON payload `{ app: 'quickplan', v: 1, items, origin }` written to the system clipboard (falls back to memory when permission is denied); paste re-ids items, keeps intra-set host/group links and renumbers tags. Paste goes to the right-click point when used from the context menu, otherwise offset by (+200, −200).
 30. **Commands registry** — one list of commands feeds both the context menu (by `menu` group) and the Ctrl+K palette (plus tools and catalog items).
 31. **Editor registries live in `editorRegistry.ts`**, not in `EditorPage.tsx`, because EditorPage imports the feature modules that register into them (circular import / TDZ).
+
+## Phase 4
+
+32. **Dimension line geometry** — the dimension line passes through the first anchor plus `offset` along the left normal of the measuring axis (horizontal: +y, vertical: −x, aligned: left of a→b). All anchors are projected onto it, so moving the first anchor moves the line with it and the stored offset stays meaningful.
+33. **Readable text** — text angle is normalised to (−90°, 90°], so horizontal text reads from the bottom and vertical text from the right; text that does not fit between the terminators moves past the end with a short leader.
+34. **Lost anchors** — when an anchored object is deleted, the renderer keeps the last resolved position (cached per annotation/anchor in memory) and draws the dimension in the warning colour; the inspector shows a notice. Reloading a project with a lost anchor drops that dimension point until it is re-attached (no stale coordinates are stored in the file).
+35. **Auto-dimension** — works on the bounding box of all walls: for each side the exterior faces lying on that box edge provide the overall row (outer corners), the segment row (junction nodes, degree ≥ 3, plus facade steps away from the corners) and the openings row (opening edges); rows are 10, 17, 24 mm (paper) outside the wall. Clear room sizes use wall-face anchors found by casting rays from each room's interior point. Re-running replaces earlier automatic dimensions (`auto: true`), leaving manual ones.
+36. **Text entry** — the text and leader tools create a placeholder text and focus the inspector field instead of an in-canvas editor; this keeps undo simple (one command) and works with Thai IME.

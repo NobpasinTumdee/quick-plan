@@ -51,7 +51,7 @@ export interface ToolOptions {
   windowSill: number;
   openingType: 'void' | 'arch';
   catalogId: string | null;
-  dimMode: 'aligned' | 'horizontal' | 'vertical' | 'chain' | 'angular' | 'radius' | 'level';
+  dimMode: 'aligned' | 'horizontal' | 'vertical' | 'chain' | 'angular' | 'radius' | 'level' | 'grid';
   mepKind: string;
   columnShape: 'rect' | 'round';
   stairKind: 'straight' | 'L' | 'U';
