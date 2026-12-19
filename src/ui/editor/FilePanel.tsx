@@ -14,6 +14,7 @@ import { registerTopBarExtra } from './TopBar';
 import { registerStatusExtra } from './StatusBar';
 import { registerEditorOverlay } from './editorRegistry';
 import { registerCommand } from './commandRegistry';
+import { openDxfDialog } from './CadExport';
 import { Dialog, PromptDialog, ConfirmDialog } from '../dialogs/Dialog';
 import { NewProjectDialog } from '../home/HomePage';
 import dstyles from '../dialogs/Dialog.module.css';
@@ -91,6 +92,14 @@ function FileMenu() {
             {item(t('file.save'), () => void save(false), 'Ctrl+S')}
             {item(t('file.saveAs'), () => void save(true), 'Ctrl+Shift+S')}
             {item(t('file.exportImage'), () => openDialog('export'))}
+            {item(t('dxf.title'), () => {
+              useFileUi.setState({ menu: false });
+              openDxfDialog();
+            })}
+            {item(t('view.sheets') + ' / PDF', () => {
+              useFileUi.setState({ menu: false });
+              useUi.getState().set({ viewTab: 'sheets' });
+            })}
           </div>
           <div className={pstyles.menuGroup}>
             {item(t('file.saveVersion'), () => openDialog('saveVersion'))}

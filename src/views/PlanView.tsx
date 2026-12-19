@@ -7,6 +7,7 @@ import { hiddenLayerCodes } from '../state/selectors';
 import { SvgCanvas } from '../render/SvgCanvas';
 import { SelectionOverlay } from '../render/SelectionOverlay';
 import { openMarkerAt } from '../tools/views/viewSupport';
+import { UnderlayImage } from '../ui/editor/StoreyUnderlay';
 
 let planOverlays: ComponentType[] = [];
 /** Screen-space overlays drawn above the plan (collision outlines, Alt distances, lint highlights…). */
@@ -37,5 +38,5 @@ export function PlanView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [lvl, under, doc.materials, doc.settings, doc.layers, doc.customCatalog, hidden, levelId],
   );
-  return <SvgCanvas prims={drawing.prims} scale={doc.settings.planScale} overlay={<Overlays />} onDoubleClick={(pt) => void openMarkerAt(pt)} />;
+  return <SvgCanvas prims={drawing.prims} scale={doc.settings.planScale} overlay={<Overlays />} underlay={<UnderlayImage />} onDoubleClick={(pt) => void openMarkerAt(pt)} />;
 }

@@ -21,6 +21,7 @@ export const TOOL_DEFS: ToolDef[] = [
   { id: 'opening', key: 'o', icon: '⊓', label: 'tool.opening', group: 2 },
   { id: 'furniture', key: 'f', icon: '🛏', label: 'tool.furniture', group: 3 },
   { id: 'column', key: 'c', icon: '■', label: 'tool.column', group: 3 },
+  { id: 'stair', key: 's', shift: true, icon: '⊟', label: 'tool.stair', group: 3 },
   { id: 'dimension', key: 'm', icon: '↔', label: 'tool.dimension', group: 4 },
   { id: 'measure', key: 'm', shift: true, icon: '📏', label: 'tool.measure', group: 4 },
   { id: 'text', key: 't', icon: 'T', label: 'tool.text', group: 4 },

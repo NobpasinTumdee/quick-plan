@@ -7,6 +7,7 @@ import { Section } from './Section';
 import { useEdit } from './useEdit';
 import { SCALES } from '../../core/model/defaults';
 import { useUi } from '../../state/uiStore';
+import { StoreySection, UnderlaySection } from './StoreyUnderlay';
 
 export function LevelInspector() {
   const t = useT();
@@ -29,6 +30,8 @@ export function LevelInspector() {
         </Row>
         <NumberField label={t('level.slab')} unit={unit} value={lvl.slabThickness} min={0} onChange={(v) => edit.level('level', (l) => void (l.slabThickness = v))} />
       </Section>
+      <StoreySection />
+      <UnderlaySection />
       <Section title={t('project.settings')}>
         <SelectField
           label={t('settings.unit')}

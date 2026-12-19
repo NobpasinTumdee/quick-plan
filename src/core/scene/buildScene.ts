@@ -191,7 +191,7 @@ export interface SceneCtx {
 
 const FALLBACK: Material = { id: 'mat-none', name: { th: '-', en: '-' }, color: '#cccccc', opacity: 1, render: 'opaque', hatch: 'none', category: 'other' };
 
-function solidOf(base: Omit<SceneSolid, 'min' | 'max' | 'render' | 'color' | 'opacity' | 'cutHatch'> & { opacity?: number }, m: Material): SceneSolid {
+export function solidOf(base: Omit<SceneSolid, 'min' | 'max' | 'render' | 'color' | 'opacity' | 'cutHatch'> & { opacity?: number }, m: Material): SceneSolid {
   const b = bounds(base.faces);
   return {
     ...base,

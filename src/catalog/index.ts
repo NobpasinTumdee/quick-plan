@@ -1,4 +1,5 @@
-import type { CatalogItemDef, Item, ItemParams, Project, ResolvedItem, Solid } from '../core/model/types';
+import type { CatalogItemDef, CustomItemDef, Item, ItemParams, Project, ResolvedItem, Solid } from '../core/model/types';
+import { customToCatalog } from '../core/catalog/custom';
 import { BEDROOM } from './bedroom';
 import { BATHROOM } from './bathroom';
 import { LIVING } from './living';
@@ -7,7 +8,23 @@ export const BUILTIN_CATALOG: CatalogItemDef[] = [...BEDROOM, ...BATHROOM, ...LI
 const byId = new Map(BUILTIN_CATALOG.map((d) => [d.id, d]));
 
 type CustomResolver = (project: Project | null, id: string) => CatalogItemDef | undefined;
-let customResolver: CustomResolver = () => undefined;
+const customCache = new WeakMap<CustomItemDef, CatalogItemDef>();
+let activeCustom: CustomItemDef[] = [];
+/** The editor keeps the open document's custom items here for lookups made without a project. */
+export function setActiveCustomCatalog(list: CustomItemDef[] | undefined): void {
+  activeCustom = list ?? [];
+}
+const defaultResolver: CustomResolver = (project, id) => {
+  const c = (project?.customCatalog ?? activeCustom).find((x) => x.id === id);
+  if (!c) return undefined;
+  let d = customCache.get(c);
+  if (!d) {
+    d = customToCatalog(c);
+    customCache.set(c, d);
+  }
+  return d;
+};
+let customResolver: CustomResolver = defaultResolver;
 /** Phase 8 plugs project custom items in here. */
 export function setCustomCatalogResolver(fn: CustomResolver): void {
   customResolver = fn;

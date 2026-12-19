@@ -5,6 +5,7 @@ import { useDoc, apply } from '../../state/docStore';
 import { useUi, toModel } from '../../state/uiStore';
 import { useLocalName, useT } from '../../i18n';
 import { registerLeftTab } from './LeftPanel';
+import { CustomLibraryBar } from './CustomFurniture';
 import { switchTool } from '../../tools/ToolManager';
 import { createItem, computePlacement, nextItemTag } from '../../core/model/itemFactory';
 import { itemLocalSymbol, transformPrim } from '../../core/projection/planItems';
@@ -96,6 +97,7 @@ export function LibraryPanel() {
         ))}
         {!list.length && <p className="muted">{t('library.empty')}</p>}
       </div>
+      <CustomLibraryBar />
     </div>
   );
 }

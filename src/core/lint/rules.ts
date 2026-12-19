@@ -429,6 +429,38 @@ export const RULES: LintRule[] = [
       return out;
     },
   },
+  {
+    id: 'LAW-STAIR',
+    severity: 'error',
+    group: 'law',
+    defaultEnabled: true,
+    threshold: 800,
+    label: L2('บันได: กว้าง ≥ 0.80 ม. ลูกตั้ง ≤ 20 ซม. ลูกนอน ≥ 22 ซม. ช่วงสูงเกิน 3 ม. ต้องมีชานพัก', 'Stair: width ≥ 0.80 m, riser ≤ 200, tread ≥ 220, landing every 3 m of rise'),
+    reference: REF55_23,
+    check: (c) => {
+      const out: ReturnType<LintRule['check']> = [];
+      const lvls = c.lc.project.levels;
+      const above = lvls[lvls.findIndex((l) => l.id === c.lc.level.id) + 1];
+      for (const st of c.lc.level.stairs) {
+        const riser = st.rise / Math.max(1, st.riserCount);
+        const probs: Lang2[] = [];
+        const minW = c.threshold(800);
+        if (st.width < minW) probs.push(L2(`กว้าง ${fmtM(st.width)} < ${fmtM(minW)} ม.`, `width ${fmtM(st.width)} < ${fmtM(minW)} m`));
+        if (riser > 200 + 0.5) probs.push(L2(`ลูกตั้ง ${Math.round(riser)} > 200 มม.`, `riser ${Math.round(riser)} > 200 mm`));
+        if (st.tread < 220) probs.push(L2(`ลูกนอน ${st.tread} < 220 มม.`, `tread ${st.tread} < 220 mm`));
+        if (st.kind === 'straight' && st.rise > 3000) probs.push(L2('ช่วงสูงเกิน 3.00 ม. โดยไม่มีชานพัก', 'rises more than 3.00 m without a landing'));
+        if (st.kind !== 'straight') {
+          const f1 = st.firstFlight * riser,
+            f2 = (st.riserCount - st.firstFlight) * riser;
+          if (Math.max(f1, f2) > 3000) probs.push(L2('ช่วงบันไดสูงเกิน 3.00 ม. โดยไม่มีชานพัก', 'a flight rises more than 3.00 m without a landing'));
+        }
+        const head = c.lc.level.height - (above?.slabThickness ?? 0);
+        if (above && head < 1900) probs.push(L2(`ระยะศีรษะ ${fmtM(head)} < 1.90 ม.`, `headroom ${fmtM(head)} < 1.90 m`));
+        if (probs.length) out.push({ entityIds: [st.id], message: L2(`บันได: ${probs.map((p) => p.th).join(', ')}`, `Stair: ${probs.map((p) => p.en).join(', ')}`), at: st.origin });
+      }
+      return out;
+    },
+  },
   // optional feng shui hints
   {
     id: 'FS-BED-DOOR',

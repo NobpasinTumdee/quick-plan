@@ -16,3 +16,12 @@ import '../views/ViewsPage';
 import '../tools/mep/support';
 import '../ui/editor/ChecksPanel';
 import '../ui/editor/TablesPanel';
+import '../tools/stairs/support';
+import '../ui/editor/StoreyUnderlay';
+import '../ui/editor/CadExport';
+import '../views/SheetsPage';
+import { setActiveCustomCatalog } from '../catalog';
+import { useDoc } from '../state/docStore';
+
+// the document's custom furniture feeds catalog lookups that have no project at hand
+useDoc.subscribe((s) => setActiveCustomCatalog(s.doc?.customCatalog ?? []));

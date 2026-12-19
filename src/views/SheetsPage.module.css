@@ -1,0 +1,56 @@
+.props {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.props label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.props label span {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.props details summary {
+  cursor: pointer;
+  padding: 2px 0;
+}
+.props details label {
+  margin-top: 4px;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.vpBox {
+  border: 1px dashed var(--selection);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.printNote {
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-size: 13px;
+}
+.radio {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 4px 0;
+}

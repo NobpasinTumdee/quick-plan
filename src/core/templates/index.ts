@@ -2,14 +2,16 @@ import type { Project } from '../model/types';
 import { createProject } from '../model/factory';
 import { against, at, opening, rect, room, tagItems, thickenOuterWalls, wallProps, type Lang } from './builder';
 import { createMep } from '../model/mepFactory';
+import { newSheet, planViewFor } from '../sheets/compose';
+import { newId } from '../model/ids';
 import { interiorElevationViews, ortho3View, sectionView, frontAngleForItem, rcpViewFor } from '../projection/views';
 
 export type TemplateId = 'blank' | 'bedroom' | 'master-suite' | 'bathrooms' | 'condo' | 'house';
 export const TEMPLATE_IDS: TemplateId[] = ['blank', 'bedroom', 'master-suite', 'bathrooms', 'condo', 'house'];
 
 const N = {
-  th: { level: 'ชั้น 1', bed: 'ห้องนอน', master: 'ห้องนอนใหญ่', bath: 'ห้องน้ำ', wic: 'ห้องแต่งตัว', living: 'ห้องนั่งเล่น', kitchen: 'ครัว', bed2: 'ห้องนอน 2', bath2: 'ห้องน้ำ 2', bathS: 'ห้องน้ำเล็ก', bathL: 'ห้องน้ำใหญ่', dining: 'ทานอาหาร', elev: '{room} — รูปด้าน {letter}', section: 'รูปตัด {tag}', wardrobe3: 'ตู้เสื้อผ้า — ภาพฉาย 3 ด้าน' },
-  en: { level: 'Level 1', bed: 'Bedroom', master: 'Master bedroom', bath: 'Bathroom', wic: 'Walk-in closet', living: 'Living room', kitchen: 'Kitchen', bed2: 'Bedroom 2', bath2: 'Bathroom 2', bathS: 'Small bathroom', bathL: 'Large bathroom', dining: 'Dining', elev: '{room} — elevation {letter}', section: 'Section {tag}', wardrobe3: 'Wardrobe — 3 views' },
+  th: { level: 'ชั้น 1', bed: 'ห้องนอน', master: 'ห้องนอนใหญ่', bath: 'ห้องน้ำ', wic: 'ห้องแต่งตัว', living: 'ห้องนั่งเล่น', kitchen: 'ครัว', bed2: 'ห้องนอน 2', bath2: 'ห้องน้ำ 2', bathS: 'ห้องน้ำเล็ก', bathL: 'ห้องน้ำใหญ่', dining: 'ทานอาหาร', elev: '{room} — รูปด้าน {letter}', section: 'รูปตัด {tag}', wardrobe3: 'ตู้เสื้อผ้า — ภาพฉาย 3 ด้าน', sheet: 'แปลนห้องนอนใหญ่และรูปด้าน', plan: 'แปลนเฟอร์นิเจอร์และไฟฟ้า' },
+  en: { level: 'Level 1', bed: 'Bedroom', master: 'Master bedroom', bath: 'Bathroom', wic: 'Walk-in closet', living: 'Living room', kitchen: 'Kitchen', bed2: 'Bedroom 2', bath2: 'Bathroom 2', bathS: 'Small bathroom', bathL: 'Large bathroom', dining: 'Dining', elev: '{room} — elevation {letter}', section: 'Section {tag}', wardrobe3: 'Wardrobe — 3 views', sheet: 'Master suite plan and elevations', plan: 'Furniture and electrical plan' },
 };
 
 /** Post-processing hooks added by later phases (MEP, ceilings, views, sheets) per template. */
@@ -96,6 +98,17 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       p.views.push(...interiorElevationViews(L, mr.id, tr));
       p.views.push(sectionView(L, { x: -600, y: 3300 }, { x: 6500, y: 3300 }, '1', tr, 'left'));
       p.views.push(ortho3View({ type: 'selection', ids: [wr.id] }, frontAngleForItem(wr.rotation), n.wardrobe3));
+      // A3 sheet: plan 1:50, bed-wall elevation 1:50, section 1:100
+      const plan = { ...planViewFor(L), name: n.plan };
+      p.views.unshift(plan);
+      const elevA = p.views.find((v) => v.kind === 'elevation' && v.tag === 'A')!;
+      const sec = p.views.find((v) => v.kind === 'section')!;
+      const sh = newSheet(p, 'A3', 'landscape');
+      sh.name = n.sheet;
+      sh.viewports.push({ id: newId('vp'), viewId: plan.id, x: 108, y: 118, scale: 50 });
+      sh.viewports.push({ id: newId('vp'), viewId: elevA.id, x: 280, y: 72, scale: 50 });
+      sh.viewports.push({ id: newId('vp'), viewId: sec.id, x: 280, y: 172, scale: 100 });
+      p.sheets.push(sh);
       break;
     }
     case 'bathrooms': {

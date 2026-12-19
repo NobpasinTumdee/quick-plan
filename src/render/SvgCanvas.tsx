@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Vec2 } from '../core/model/types';
 import type { Prim2D } from '../core/projection/prim';
-import { renderPrimsSvg, SCREEN_COLORS, type SvgRenderStyle } from '../core/io/svgRender';
+import { renderPrimsSvg, SCREEN_COLORS, PRINT_COLORS, type SvgRenderStyle } from '../core/io/svgRender';
 import { toModel, toScreen, useUi, zoomAt, type Camera } from '../state/uiStore';
 import { useAppSettings } from '../state/appSettings';
 import { useDoc } from '../state/docStore';
@@ -22,8 +22,13 @@ export interface CanvasProps {
   layerColors?: Record<string, string>;
   onDoubleClick?: (p: Vec2) => void;
   /** non-interactive canvases: route left clicks/moves here instead of panning */
-  viewTool?: { down: (p: Vec2, s: Vec2) => void; move: (p: Vec2, s: Vec2) => void; cursor: string } | null;
+  /** down may return false to let the press pan the canvas instead */
+  viewTool?: { down: (p: Vec2, s: Vec2) => void | boolean; move: (p: Vec2, s: Vec2) => void; up?: (p: Vec2, s: Vec2) => void; cursor: string } | null;
   children?: ReactNode;
+  /** drawn in model space (y up) under the drawing: underlay images */
+  underlay?: ReactNode;
+  /** draw with the print palette (dark ink on white paper: sheets) */
+  paper?: boolean;
 }
 
 const MINOR_STEPS = [10, 100, 1000, 10000, 100000];
@@ -56,7 +61,7 @@ function Grid({ cam, w, h }: { cam: Camera; w: number; h: number }) {
   );
 }
 
-export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColors, onDoubleClick, viewTool, children }: CanvasProps) {
+export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColors, onDoubleClick, viewTool, children, underlay, paper }: CanvasProps) {
   const ref = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const cam = useUi((s) => s.camera);
@@ -118,13 +123,13 @@ export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColo
       hatchUnit: scale,
       textUnit: scale,
       nonScaling: true,
-      colors: SCREEN_COLORS,
+      colors: paper ? PRINT_COLORS : SCREEN_COLORS,
       idPrefix: 'scr',
       fontFamily: 'Sarabun, "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif',
       yUp: true,
       layerColors,
     }),
-    [trueLw, pxPerMm, scale, layerColors],
+    [trueLw, pxPerMm, scale, layerColors, paper],
   );
   const svg = useMemo(() => renderPrimsSvg(prims, style), [prims, style]);
 
@@ -160,8 +165,7 @@ export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColo
     }
     if (viewTool && e.button === 0 && !spaceDown) {
       const pi = info(e);
-      viewTool.down(pi.p, pi.s);
-      return;
+      if (viewTool.down(pi.p, pi.s) !== false) return;
     }
     const isPan = e.button === 1 || (e.button === 0 && (spaceDown || tool === 'hand' || !interactive));
     if (isPan) {
@@ -210,6 +214,10 @@ export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColo
       return;
     }
     if (interactive) getTool(tool).up?.(info(e));
+    else if (viewTool?.up) {
+      const pi = info(e);
+      viewTool.up(pi.p, pi.s);
+    }
   };
 
   const onDouble = (e: React.MouseEvent) => {
@@ -250,6 +258,11 @@ export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColo
       >
         <rect width={vp.w} height={vp.h} fill="var(--canvas-bg)" />
         {showGrid && <Grid cam={cam} w={vp.w} h={vp.h} />}
+        {underlay && (
+          <g transform={transform} pointerEvents="none">
+            {underlay}
+          </g>
+        )}
         <defs dangerouslySetInnerHTML={{ __html: svg.defs }} />
         <g transform={transform} dangerouslySetInnerHTML={{ __html: svg.body }} />
         {children}

@@ -196,9 +196,11 @@ export function fitBounds(
   vw: number,
   vh: number,
   margin = 60,
+  /** smallest extent fitted (model mm; sheets in paper mm pass a small value) */
+  minSize = 1000,
 ): Camera {
-  const w = Math.max(b.maxX - b.minX, 1000);
-  const h = Math.max(b.maxY - b.minY, 1000);
+  const w = Math.max(b.maxX - b.minX, minSize);
+  const h = Math.max(b.maxY - b.minY, minSize);
   const zoom = Math.min((vw - margin * 2) / w, (vh - margin * 2) / h);
   const cx = (b.minX + b.maxX) / 2;
   const cy = (b.minY + b.maxY) / 2;
