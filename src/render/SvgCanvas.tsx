@@ -21,6 +21,8 @@ export interface CanvasProps {
   /** layer colours for screen display */
   layerColors?: Record<string, string>;
   onDoubleClick?: (p: Vec2) => void;
+  /** non-interactive canvases: route left clicks/moves here instead of panning */
+  viewTool?: { down: (p: Vec2, s: Vec2) => void; move: (p: Vec2, s: Vec2) => void; cursor: string } | null;
   children?: ReactNode;
 }
 
@@ -54,7 +56,7 @@ function Grid({ cam, w, h }: { cam: Camera; w: number; h: number }) {
   );
 }
 
-export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColors, onDoubleClick, children }: CanvasProps) {
+export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColors, onDoubleClick, viewTool, children }: CanvasProps) {
   const ref = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const cam = useUi((s) => s.camera);
@@ -156,6 +158,11 @@ export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColo
         return;
       }
     }
+    if (viewTool && e.button === 0 && !spaceDown) {
+      const pi = info(e);
+      viewTool.down(pi.p, pi.s);
+      return;
+    }
     const isPan = e.button === 1 || (e.button === 0 && (spaceDown || tool === 'hand' || !interactive));
     if (isPan) {
       panRef.current = { x: e.clientX, y: e.clientY, cam: useUi.getState().camera };
@@ -189,6 +196,7 @@ export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColo
       return;
     }
     if (interactive) getTool(tool).move?.(pi);
+    else viewTool?.move(pi.p, pi.s);
   };
 
   const onPointerUp = (e: React.PointerEvent) => {
@@ -218,7 +226,7 @@ export function SvgCanvas({ prims, scale, overlay, interactive = true, layerColo
     useUi.getState().set({ contextMenu: { x: e.clientX - r.left, y: e.clientY - r.top, model: pi.p } });
   };
 
-  const cursor = panning ? 'grabbing' : spaceDown || tool === 'hand' || !interactive ? 'grab' : getTool(tool).cursor;
+  const cursor = panning ? 'grabbing' : viewTool && !spaceDown ? viewTool.cursor : spaceDown || tool === 'hand' || !interactive ? 'grab' : getTool(tool).cursor;
   const transform = `matrix(${cam.zoom} 0 0 ${-cam.zoom} ${cam.panX} ${cam.panY})`;
 
   return (

@@ -1,13 +1,15 @@
 import type { Project } from '../model/types';
 import { createProject } from '../model/factory';
 import { against, at, opening, rect, room, tagItems, thickenOuterWalls, wallProps, type Lang } from './builder';
+import { createMep } from '../model/mepFactory';
+import { interiorElevationViews, ortho3View, sectionView, frontAngleForItem, rcpViewFor } from '../projection/views';
 
 export type TemplateId = 'blank' | 'bedroom' | 'master-suite' | 'bathrooms' | 'condo' | 'house';
 export const TEMPLATE_IDS: TemplateId[] = ['blank', 'bedroom', 'master-suite', 'bathrooms', 'condo', 'house'];
 
 const N = {
-  th: { level: 'ชั้น 1', bed: 'ห้องนอน', master: 'ห้องนอนใหญ่', bath: 'ห้องน้ำ', wic: 'ห้องแต่งตัว', living: 'ห้องนั่งเล่น', kitchen: 'ครัว', bed2: 'ห้องนอน 2', bath2: 'ห้องน้ำ 2', bathS: 'ห้องน้ำเล็ก', bathL: 'ห้องน้ำใหญ่', dining: 'ทานอาหาร' },
-  en: { level: 'Level 1', bed: 'Bedroom', master: 'Master bedroom', bath: 'Bathroom', wic: 'Walk-in closet', living: 'Living room', kitchen: 'Kitchen', bed2: 'Bedroom 2', bath2: 'Bathroom 2', bathS: 'Small bathroom', bathL: 'Large bathroom', dining: 'Dining' },
+  th: { level: 'ชั้น 1', bed: 'ห้องนอน', master: 'ห้องนอนใหญ่', bath: 'ห้องน้ำ', wic: 'ห้องแต่งตัว', living: 'ห้องนั่งเล่น', kitchen: 'ครัว', bed2: 'ห้องนอน 2', bath2: 'ห้องน้ำ 2', bathS: 'ห้องน้ำเล็ก', bathL: 'ห้องน้ำใหญ่', dining: 'ทานอาหาร', elev: '{room} — รูปด้าน {letter}', section: 'รูปตัด {tag}', wardrobe3: 'ตู้เสื้อผ้า — ภาพฉาย 3 ด้าน' },
+  en: { level: 'Level 1', bed: 'Bedroom', master: 'Master bedroom', bath: 'Bathroom', wic: 'Walk-in closet', living: 'Living room', kitchen: 'Kitchen', bed2: 'Bedroom 2', bath2: 'Bathroom 2', bathS: 'Small bathroom', bathL: 'Large bathroom', dining: 'Dining', elev: '{room} — elevation {letter}', section: 'Section {tag}', wardrobe3: 'Wardrobe — 3 views' },
 };
 
 /** Post-processing hooks added by later phases (MEP, ceilings, views, sheets) per template. */
@@ -37,7 +39,7 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       const bed = rect(0, 0, 4000, 4500);
       const bath = rect(4100, 2100, 1800, 2400);
       const wic = rect(4100, 0, 1800, 2000);
-      room(L, bed, int, n.master, 'master-bedroom');
+      const mr = room(L, bed, int, n.master, 'master-bedroom')!;
       room(L, bath, int, n.bath, 'bathroom');
       room(L, wic, int, n.wic, 'walk-in-closet');
       thickenOuterWalls(L, p, 'brick-full');
@@ -53,7 +55,7 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       against(L, 'bedside-table', bed, 'top', 2000 - bw / 2 - 275);
       against(L, 'bedside-table', bed, 'top', 2000 + bw / 2 + 275);
       at(L, 'rug', 2000, 4500 - 1300, 0, { w: 2000, d: 3000 });
-      against(L, 'wardrobe', bed, 'bottom', 4000 - 1200, { w: 2400, d: 650, params: { doorType: 'sliding', doors: 4, modules: 4, moduleTypes: ['long', 'shelves', 'double', 'drawers'], plinth: 100 } });
+      const wr = against(L, 'wardrobe', bed, 'bottom', 4000 - 1200, { w: 2400, d: 650, params: { doorType: 'sliding', doors: 4, modules: 4, moduleTypes: ['long', 'shelves', 'double', 'drawers'], plinth: 100 } });
       against(L, 'dressing-table', bed, 'left', 950);
       at(L, 'stool', 650, 950, 270);
       against(L, 'wall-mirror', bed, 'left', 950, { z: 1100 });
@@ -70,6 +72,30 @@ export function createFromTemplate(id: TemplateId, name: string, lang: Lang = 't
       against(L, 'walkin-shelving', wic, 'right', 1000, { w: 1800, d: 450 });
       against(L, 'walkin-shelving', wic, 'top', wic.x0 + 650, { w: 1300, d: 450 });
       against(L, 'floor-mirror', wic, 'bottom', wic.x0 + 500);
+      // MEP: bedside outlets, switches, lights, AC
+      const bedEdge = bw / 2 + 275;
+      for (const sx of [2000 - bedEdge, 2000 + bedEdge]) L.mep.push(createMep('outlet', { x: sx, y: bed.y1 }, 650, 180, { gang: 2 }));
+      L.mep.push(createMep('switch-2way', { x: 2000 - bedEdge - 250, y: bed.y1 }, 1000, 180));
+      L.mep.push(createMep('switch-2', { x: 1550, y: bed.y0 }, 1200, 0));
+      L.mep.push(createMep('outlet', { x: bed.x0, y: 950 }, 1100, 270));
+      L.mep.push(createMep('outlet', { x: 4000 - 1200, y: bed.y0 }, 300, 0));
+      L.mep.push(createMep('outlet-ac', { x: bed.x1, y: 4000 }, 2200, 90));
+      L.mep.push(createMep('light-ceiling', { x: 2000, y: 2250 }));
+      L.mep.push(createMep('downlight', { x: bath.x0 + 600, y: bath.y0 + 1200 }));
+      L.mep.push(createMep('exhaust-fan', { x: bath.x1 - 500, y: bath.y0 + 800 }));
+      L.mep.push(createMep('switch-1', { x: bath.x0, y: bath.y0 + 300 }, 1200, 270));
+      L.mep.push(createMep('outlet-wp', { x: bath.x0 + 500, y: bath.y1 }, 1250, 180));
+      L.mep.push(createMep('light-ceiling', { x: wic.x0 + 900, y: wic.y0 + 1000 }));
+      L.mep.push(createMep('floor-drain', { x: bath.x1 - 600, y: bath.y1 - 450 }));
+      // views: interior elevations A–D, a section through bedroom + bathroom, wardrobe 3-view, RCP
+      const tr = (k: string, ps: Record<string, string | number> = {}) => {
+        const tpl = k === 'view.interiorName' ? n.elev : k === 'view.sectionName' ? n.section : k;
+        return tpl.replace(/\{(\w+)\}/g, (_, x: string) => String(ps[x] ?? ''));
+      };
+      p.views.push(rcpViewFor(L));
+      p.views.push(...interiorElevationViews(L, mr.id, tr));
+      p.views.push(sectionView(L, { x: -600, y: 3300 }, { x: 6500, y: 3300 }, '1', tr, 'left'));
+      p.views.push(ortho3View({ type: 'selection', ids: [wr.id] }, frontAngleForItem(wr.rotation), n.wardrobe3));
       break;
     }
     case 'bathrooms': {

@@ -366,6 +366,8 @@ export type ViewDef =
       kind: 'section';
       levelIds: Id[] | 'all';
       name: string;
+      /** marker label (e.g. 1, A) */
+      tag?: string;
       line: [Vec2, Vec2];
       look: 'left' | 'right';
       depth: Mm | 'infinite';
@@ -377,6 +379,8 @@ export type ViewDef =
       kind: 'elevation';
       levelIds: Id[] | 'all';
       name: string;
+      /** marker label (A–D for interior elevations, N/E/S/W outside) */
+      tag?: string;
       origin: Vec2;
       angle: number;
       width?: Mm;

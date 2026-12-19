@@ -11,3 +11,5 @@ import '../ui/editor/editorCommands';
 import '../tools/annotate/support';
 import '../ui/editor/AnnotationInspector';
 import '../ui/editor/FilePanel';
+import '../tools/views/viewSupport';
+import '../views/ViewsPage';
