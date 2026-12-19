@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ComponentType } from 'react';
 import { useDoc } from '../state/docStore';
 import { useUi } from '../state/uiStore';
 import { ctx } from '../tools/ctx';
@@ -6,6 +6,23 @@ import { buildPlanDrawing } from '../core/projection/plan';
 import { hiddenLayerCodes } from '../state/selectors';
 import { SvgCanvas } from '../render/SvgCanvas';
 import { SelectionOverlay } from '../render/SelectionOverlay';
+
+let planOverlays: ComponentType[] = [];
+/** Screen-space overlays drawn above the plan (collision outlines, Alt distances, lint highlights…). */
+export function registerPlanOverlay(c: ComponentType): void {
+  planOverlays = [...planOverlays, c];
+}
+
+function Overlays() {
+  return (
+    <>
+      <SelectionOverlay />
+      {planOverlays.map((C, i) => (
+        <C key={i} />
+      ))}
+    </>
+  );
+}
 
 export function PlanView() {
   const doc = useDoc((s) => s.doc)!;
@@ -19,5 +36,5 @@ export function PlanView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [lvl, under, doc.materials, doc.settings, doc.layers, doc.customCatalog, hidden, levelId],
   );
-  return <SvgCanvas prims={drawing.prims} scale={doc.settings.planScale} overlay={<SelectionOverlay />} />;
+  return <SvgCanvas prims={drawing.prims} scale={doc.settings.planScale} overlay={<Overlays />} />;
 }

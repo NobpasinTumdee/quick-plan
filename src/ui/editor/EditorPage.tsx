@@ -1,7 +1,6 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, useState } from 'react';
 import { useDoc } from '../../state/docStore';
-import { useUi, type ViewTab } from '../../state/uiStore';
-import { projectsRepo } from '../../state/projectsRepo';
+import { useUi } from '../../state/uiStore';
 import { useT } from '../../i18n';
 import { navigate } from '../../app/router';
 import { TopBar } from './TopBar';
@@ -15,31 +14,10 @@ import { useEditorKeys, zoomToFit } from './keyboard';
 import { Toasts } from './Toasts';
 import { switchTool } from '../../tools/ToolManager';
 import styles from './Editor.module.css';
+import { views, registry } from './editorRegistry';
 import '../../app/registerAll';
 
-const views = new Map<ViewTab, ComponentType>();
-export function registerView(tab: ViewTab, c: ComponentType): void {
-  views.set(tab, c);
-}
-let overlays: ComponentType[] = [];
-/** Global overlays (dialogs, context menu, command palette). */
-export function registerEditorOverlay(c: ComponentType): void {
-  overlays = [...overlays, c];
-}
-type Loader = (id: string) => Promise<boolean>;
-let loader: Loader = async (id) => {
-  const p = await projectsRepo.get(id);
-  if (!p) return false;
-  useDoc.getState().load(p);
-  return true;
-};
-export function setProjectLoader(l: Loader): void {
-  loader = l;
-}
-let unloadHook: () => void = () => {};
-export function setProjectUnloadHook(f: () => void): void {
-  unloadHook = f;
-}
+export { registerView, registerEditorOverlay, setProjectLoader, setProjectUnloadHook } from './editorRegistry';
 
 export function EditorPage({ projectId }: { projectId: string }) {
   const t = useT();
@@ -51,7 +29,7 @@ export function EditorPage({ projectId }: { projectId: string }) {
   useEffect(() => {
     let alive = true;
     setState('loading');
-    loader(projectId).then((ok) => {
+    registry.loader(projectId).then((ok) => {
       if (!alive) return;
       if (ok) {
         const d = useDoc.getState().doc!;
@@ -63,7 +41,7 @@ export function EditorPage({ projectId }: { projectId: string }) {
     });
     return () => {
       alive = false;
-      unloadHook();
+      registry.unloadHook();
     };
   }, [projectId]);
 
@@ -97,7 +75,7 @@ export function EditorPage({ projectId }: { projectId: string }) {
       </div>
       <StatusBar />
       <Toasts />
-      {overlays.map((C, i) => (
+      {registry.overlays.map((C, i) => (
         <C key={i} />
       ))}
     </div>

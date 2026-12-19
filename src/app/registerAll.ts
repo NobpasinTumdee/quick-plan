@@ -4,3 +4,7 @@ import '../ui/editor/OpeningInspector';
 import '../ui/editor/RoomInspector';
 import '../ui/editor/LayersPanel';
 import '../ui/editor/OpeningToolOptions';
+import '../tools/furniture/support';
+import '../ui/editor/LibraryPanel';
+import '../ui/editor/ItemInspector';
+import '../ui/editor/editorCommands';

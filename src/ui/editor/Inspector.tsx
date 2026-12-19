@@ -40,7 +40,7 @@ export function Inspector() {
     );
   }
   return (
-    <aside className={styles.inspector} aria-label={t('inspector.title')}>
+    <aside className={styles.inspector} aria-label={t('inspector.title')} data-inspector>
       <div className={styles.panelTitle}>{t('inspector.title')}</div>
       <div className={styles.inspectorBody}>{body}</div>
     </aside>

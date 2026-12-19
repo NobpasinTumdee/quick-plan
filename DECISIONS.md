@@ -33,3 +33,14 @@ Each entry: **topic** — options considered — decision and rationale.
 21. **Overlap rule** — openings on the same wall overlap only if both their horizontal and vertical ranges intersect (a high window above a door is allowed).
 22. **Floor-finish code** — `F01…` by the material's order among floor materials, unless the material has an explicit `code`.
 23. **Room tags** use a paper-coloured halo behind the text so they stay legible over hatches and patterns.
+
+## Phase 3
+
+24. **Item local axes** — origin at the footprint centre on the floor; local +y is the item's *front*, −y its back. `rotation` is CCW degrees; `mirrored` flips local x before rotating. Wall snapping puts the back on the wall face and turns the front toward the room.
+25. **Plan symbol fallback** — catalog items may supply a hand-drawn `planSymbol`; otherwise the plan symbol is the top-view outline of the item's solids drawn bottom-to-top with paper fill. Items whose bottom is at/above the cut plane (wall cabinets, hoods) are drawn dashed without fill.
+26. **Collisions** — footprint intersection > 100 mm² *and* overlapping z ranges; host/child pairs and `noCollide` items (rugs, shower zone, glass screen, small accessories) are excluded; items overlapping wall outlines are reported as wall collisions.
+27. **Depth edits keep the back edge** — changing depth (field or a parameter like sliding doors → 650) moves the centre so an item standing against a wall stays against it. Width edits stay centred.
+28. **Groups** — a shared `groupId` on items; selecting any member selects the group (expanded in a selection subscriber). No nested groups.
+29. **Clipboard** — JSON payload `{ app: 'quickplan', v: 1, items, origin }` written to the system clipboard (falls back to memory when permission is denied); paste re-ids items, keeps intra-set host/group links and renumbers tags. Paste goes to the right-click point when used from the context menu, otherwise offset by (+200, −200).
+30. **Commands registry** — one list of commands feeds both the context menu (by `menu` group) and the Ctrl+K palette (plus tools and catalog items).
+31. **Editor registries live in `editorRegistry.ts`**, not in `EditorPage.tsx`, because EditorPage imports the feature modules that register into them (circular import / TDZ).

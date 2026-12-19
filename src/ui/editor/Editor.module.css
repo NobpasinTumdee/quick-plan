@@ -371,3 +371,31 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.warnNote {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+  font-size: 12px;
+}
+.btnRow {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.listParam {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px 8px;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.listParam legend {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 0 4px;
+}
