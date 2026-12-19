@@ -33,3 +33,20 @@ The build is plain static files with relative asset paths and a hash router (`#/
 ## Fonts
 
 `public/fonts/Sarabun-*.ttf` — Sarabun by Cadson Demak, SIL Open Font License (see `public/fonts/OFL.txt`).
+
+## The `.qplan` file
+
+A `.qplan` is a ZIP archive (written with fflate) that holds everything needed to edit a project:
+
+```
+my-project.qplan
+├── mimetype        "application/vnd.quickplan+zip"   (first entry, stored uncompressed)
+├── manifest.json   { format: "quickplan", schemaVersion, appVersion, createdAt, name }
+├── project.json    the Project document (lengths in integer mm; assets referenced by id)
+├── thumbnail.png   512 px plan preview
+└── assets/<id>.<ext>   underlay images, textures
+```
+
+Open a file with **Ctrl+O**, the Import button, or by dropping it on the window. A raw `project.json` is accepted too, which helps with debugging and the crash "Download current work" file. Files are checked with a zod schema and upgraded by `migrate()`. A file from a newer app version is refused with a message instead of being partly loaded.
+
+Your work is autosaved in this browser (IndexedDB). Clearing browser data deletes it, so keep `.qplan` backups (**Ctrl+S**).

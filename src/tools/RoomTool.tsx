@@ -1,6 +1,5 @@
 import type { Vec2 } from '../core/model/types';
 import type { SnapResult } from '../core/geometry/snap';
-import { cross, dot, sub } from '../core/geometry/vec';
 import { parseLength } from '../core/units/parse';
 import { formatLength } from '../core/units/format';
 import { wallPropsFromPreset } from '../state/commands';
@@ -9,7 +8,6 @@ import { t } from '../i18n';
 import { ctx } from './ctx';
 import type { PointerInfo, Tool } from './types';
 import { OvPoly, SnapMarker, TempDim, TypedInput } from '../render/overlay';
-import type { WallGeom } from '../core/geometry/wallJoins';
 import { createRoomFromRect } from './roomOps';
 
 const TYPE_CHARS = /^[0-9.+\-*/()xmc ]$/i;
@@ -187,20 +185,4 @@ export class RoomTool implements Tool {
 }
 
 /** Find an existing wall whose face lies on the given rectangle side (to share it instead of duplicating). */
-export function sharedWallOffset(walls: WallGeom[], p0: Vec2, p1: Vec2, outward: Vec2): number | null {
-  const dir = sub(p1, p0);
-  const L = Math.hypot(dir.x, dir.y);
-  const u = { x: dir.x / L, y: dir.y / L };
-  for (const w of walls) {
-    if (Math.abs(cross(w.dir, u)) > 1e-3) continue;
-    const s = dot(sub(w.a, p0), outward);
-    if (Math.abs(s - w.half) > 2) continue;
-    // overlap along the side
-    const ta = dot(sub(w.a, p0), u);
-    const tb = dot(sub(w.b, p0), u);
-    const lo = Math.max(Math.min(ta, tb), 0);
-    const hi = Math.min(Math.max(ta, tb), L);
-    if (hi - lo > L * 0.5 || hi - lo > 300) return w.half;
-  }
-  return null;
-}
+export { sharedWallOffset } from '../core/model/roomBuilder';

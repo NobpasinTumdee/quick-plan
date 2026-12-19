@@ -534,7 +534,7 @@ export const BEDROOM: CatalogItemDef[] = [
   }),
   def({
     id: 'curtain', category: 'window-dressing', name: L('ผ้าม่าน', 'Curtain'), keywords: ['curtain', 'ผ้าม่าน', 'ม่าน', 'blind', 'มู่ลี่'],
-    defaults: { w: 1800, d: 150, h: 2590, z: 0 }, mount: 'wall', snapToWall: true,
+    defaults: { w: 1800, d: 150, h: 2590, z: 0 }, mount: 'wall', snapToWall: true, noCollide: true,
     params: [
       sel('type', 'แบบม่าน', 'Type', [
         ['pinch-pleat', 'ม่านจีบ', 'Pinch pleat'],

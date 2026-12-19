@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { ViewTab } from '../../state/uiStore';
 import { useDoc } from '../../state/docStore';
 import { projectsRepo } from '../../state/projectsRepo';
+import { startSession, stopSession } from '../../state/session';
 
 // Kept apart from EditorPage so feature modules can register while EditorPage is still being evaluated.
 export const views = new Map<ViewTab, ComponentType>();
@@ -15,9 +16,11 @@ export const registry = {
     const p = await projectsRepo.get(id);
     if (!p) return false;
     useDoc.getState().load(p);
+    useDoc.getState().setReadOnly(false);
+    startSession(id);
     return true;
   }) as (id: string) => Promise<boolean>,
-  unloadHook: (() => {}) as () => void,
+  unloadHook: (() => stopSession()) as () => void,
 };
 
 /** Global overlays (dialogs, context menu, command palette). */
