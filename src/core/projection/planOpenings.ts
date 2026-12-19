@@ -78,11 +78,10 @@ function swingLeaf(g: OpeningGeom, add: Add, hingeU: number, len: number, dirU: 
   // choose CCW sweep ≤ 180
   let s0 = a0,
     s1 = a1;
-  let sweep = (s1 - s0 + 360) % 360;
+  const sweep = (s1 - s0 + 360) % 360;
   if (sweep > 180) {
     s0 = a1;
     s1 = a0;
-    sweep = 360 - sweep;
   }
   add({ t: 'arc', c: H, r: len, a0: s0, a1: s1, s: ARC });
 }
