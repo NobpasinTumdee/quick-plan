@@ -10,3 +10,17 @@ Each entry: **topic** — options considered — decision and rationale.
 4. **Dev-only test helpers** — `jsdom` and `fake-indexeddb` are added as devDependencies (tests only, never shipped) so storage code can be unit-tested.
 5. **App settings key** — all app-level (non-project) settings live in one `localStorage` key `qp.app`, read by the inline no-flash script in `index.html`.
 6. **Vite `base: './'`** — relative asset URLs so the static build works from any sub-path (GitHub Pages) as well as Netlify.
+
+## Phase 1
+
+7. **Bare numbers in metre mode** — always metres vs heuristic. → In `m` display mode a bare value **≥ 100 is read as millimetres** (`3500` → 3.50 m, `3.5` → 3.50 m). Nobody draws a 100 m wall in a room planner; the live preview (`= 3.50 m`) makes the interpretation visible. `cm`/`mm` modes have no heuristic.
+8. **Expression units** — a unitless operand added to a length takes the display unit (with the rule above); `*` and `/` keep the length dimension; `length × length` is rejected. `3m50` = 3.50 m, `3m 50cm` also accepted.
+9. **Junctions split walls** — a T or X junction splits the host wall into separate wall records joined at a node (graph model from the spec). Deleting the branch heals the split automatically (collinear walls with identical properties are merged back, openings keep their positions).
+10. **Join algorithm** — corners from intersecting neighbouring face lines; collinear walls use butt ends (giving a step when thicknesses differ); outer corners whose miter exceeds 3× half-thickness are bevelled with an extra junction fill polygon; inner corners that would pass a short wall's far end fall back to butt ends. Wall polygons include the node centre at joined ends so the union is always gap-free.
+11. **Poché outline weights** — walls are unioned per material (no seams); each outline edge gets 0.70 or 0.50 according to the kind of the wall it lies on (exterior vs interior), so mixed groups are still correct.
+12. **Wall chain commit** — the wall tool commits the whole chain on finish (Esc / double-click / closing click / tool switch) as one undo step, because face location lines need the mitred offset of the whole polyline.
+13. **Rendering** — `Prim2D` is serialised to an SVG string by one pure function (`core/io/svgRender.ts`) used for the screen (inside a y-flipped model group with non-scaling strokes) and later for SVG/PDF export. Hit-testing is geometric, not DOM-based.
+14. **Screen line weights** — px = lw × 2.4 (min 1 px), or lw × calibrated px/mm when "Show true line weights" is on. Dashes use paper-mm × calibrated px/mm so they look like the print.
+15. **Equivalent scale** — calibration is stored in CSS px per physical mm (CSS px already include devicePixelRatio), so ≈1:N = pxPerMm / zoom and zoom % = zoom × viewScale / pxPerMm.
+16. **Persistence before Phase 5** — projects live in an in-memory repository until IndexedDB arrives in Phase 5.
+17. **Room tool** also creates a `Room` record (seeded at the rectangle centre) so the room exists immediately; one record per detected region.

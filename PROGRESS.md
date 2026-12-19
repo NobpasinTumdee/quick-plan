@@ -1,7 +1,7 @@
 # Quick Plan — Progress
 
 - [x] **Phase 0 — Setup**: Vite + React + TS strict, ESLint, Prettier, vitest, folder structure, CSS tokens, theme (no flash), i18n (th default / en), hash router, project list page (empty), PROGRESS/DECISIONS/README
-- [ ] **Phase 1 — Canvas and walls**
+- [x] **Phase 1 — Canvas and walls**: SVG canvas (pan/zoom/pinch), rulers + draggable guides, zoom-adaptive grid, status bar coords + equivalent scale, unit parser/formatter, docStore undo/redo (immer patches, drag = 1 step, 200 steps), wall tool (typed length/angle, location line), snapping (grid/end/mid/perp/angle/face), wall graph + mitred joins (L/T/X/n-way/acute bevel/step), room tool (clear size, shared walls, typed W×D), select/move/delete/nudge walls, node + parallel wall drags, wall inspector with keep-face thickness, wall presets
 - [ ] **Phase 2 — Openings and rooms**
 - [ ] **Phase 3 — Furniture library**
 - [ ] **Phase 4 — Dimensions and annotation**

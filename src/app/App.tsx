@@ -1,5 +1,6 @@
 import { useRoute, navigate } from './router';
 import { HomePage } from '../ui/home/HomePage';
+import { EditorPage } from '../ui/editor/EditorPage';
 import { useT } from '../i18n';
 
 function NotFound() {
@@ -20,7 +21,7 @@ export function App() {
     case 'home':
       return <HomePage />;
     case 'editor':
-      return <HomePage />;
+      return <EditorPage key={route.projectId} projectId={route.projectId} />;
     default:
       return <NotFound />;
   }
