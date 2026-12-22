@@ -112,7 +112,7 @@ export function HomePage() {
     >
       <header className={styles.header}>
         <div className={styles.logo}>
-          <span aria-hidden="true">▣</span> {t('app.name')}
+          <img className={styles.logoImg} src={`${import.meta.env.BASE_URL}logo-192.png`} alt="" width={36} height={36} /> {t('app.name')}
         </div>
         <span className="muted">{t('app.tagline')}</span>
         <div className={styles.spacer} />

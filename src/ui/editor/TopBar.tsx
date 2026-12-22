@@ -35,7 +35,10 @@ export function TopBar() {
       <button className="btn btn-ghost btn-icon" title={t('editor.backToProjects')} aria-label={t('editor.backToProjects')} onClick={() => navigate({ name: 'home' })}>
         ≡
       </button>
-      <strong className={styles.brand}>{t('app.name')}</strong>
+      <strong className={styles.brand}>
+        <img className={styles.brandLogo} src={`${import.meta.env.BASE_URL}logo-192.png`} alt="" width={24} height={24} />
+        {t('app.name')}
+      </strong>
       <input
         className={styles.projectName}
         defaultValue={doc.name}
